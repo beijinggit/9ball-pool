@@ -1,8 +1,8 @@
 // js/physics/Friction.js
 export const Friction = {
-  LINEAR_MU: 0.22,
+  LINEAR_MU: 0.18,
   ANGULAR_MU: 0.12,
-  STOP_THRESHOLD: 0.3,
+  STOP_THRESHOLD: 0.2,
   SPIN_STOP_THRESHOLD: 0.01,
 
   apply(ball, dt) {

@@ -8,7 +8,7 @@ export class CueRenderer {
     this.visible = false;
   }
 
-  draw(ctx, balls) {
+  draw(ctx, balls, pockets) {
     const cue = balls[0];
     if (cue.pocketed || !this.visible) return;
 
@@ -24,7 +24,7 @@ export class CueRenderer {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    const contact = this.findContactPoint(cue, balls);
+    const contact = this.findContactPoint(cue, balls, pockets);
     if (contact) {
       ctx.strokeStyle = 'rgba(255,255,255,0.3)';
       ctx.lineWidth = 1;
@@ -80,7 +80,7 @@ export class CueRenderer {
     ctx.stroke();
   }
 
-  findContactPoint(cue, balls) {
+  findContactPoint(cue, balls, pockets) {
     const R = Ball.RADIUS;
     const aimDx = Math.cos(this.aimAngle);
     const aimDy = Math.sin(this.aimAngle);
@@ -105,13 +105,34 @@ export class CueRenderer {
 
     if (!closestTarget) return null;
 
+    // Find the closest pocket to the target ball for the dashed guide line
+    let pocketX = closestTarget.x + aimDx * 100;
+    let pocketY = closestTarget.y + aimDy * 100;
+    if (pockets && pockets.length > 0) {
+      let closestPocket = null;
+      let closestPocketDist = Infinity;
+      for (const p of pockets) {
+        const dx = p.x - closestTarget.x;
+        const dy = p.y - closestTarget.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < closestPocketDist) {
+          closestPocketDist = dist;
+          closestPocket = p;
+        }
+      }
+      if (closestPocket) {
+        pocketX = closestPocket.x;
+        pocketY = closestPocket.y;
+      }
+    }
+
     return {
       x: closestTarget.x - aimDx * R * 2,
       y: closestTarget.y - aimDy * R * 2,
       targetX: closestTarget.x,
       targetY: closestTarget.y,
-      pocketX: closestTarget.x + aimDx * 100,
-      pocketY: closestTarget.y + aimDy * 100,
+      pocketX,
+      pocketY,
     };
   }
 
