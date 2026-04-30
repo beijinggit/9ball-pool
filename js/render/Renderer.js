@@ -72,6 +72,6 @@ export class Renderer {
     for (const ball of balls) {
       this.ballRenderer.draw(ctx, ball);
     }
-    this.cueRenderer.draw(ctx, balls);
+    this.cueRenderer.draw(ctx, balls, this.table.pockets);
   }
 }
