@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9-Ball Pool</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="game-container">
+  <div id="top-bar">
+    <div id="player1-info" class="player-info active">
+      <span class="player-name">Player 1</span>
+      <span class="player-indicator">⬤</span>
+    </div>
+    <div id="score-display">
+      <span id="score-text">0 - 0</span>
+      <span id="target-ball"></span>
+    </div>
+    <div id="player2-info" class="player-info">
+      <span class="player-indicator">⬤</span>
+      <span class="player-name">Player 2</span>
+    </div>
+  </div>
+  <canvas id="game-canvas"></canvas>
+  <div id="bottom-bar">
+    <div id="power-bar-container">
+      <div id="power-bar">
+        <div id="power-fill"></div>
+      </div>
+      <span id="power-label">POWER</span>
+    </div>
+    <button id="new-game-btn">New Game</button>
+  </div>
+  <div id="mode-select">
+    <h2>9-Ball Pool</h2>
+    <button class="mode-btn" data-mode="ai-easy">vs AI (Easy)</button>
+    <button class="mode-btn" data-mode="ai-medium">vs AI (Medium)</button>
+    <button class="mode-btn" data-mode="ai-hard">vs AI (Hard)</button>
+    <button class="mode-btn" data-mode="local">2 Players</button>
+  </div>
+  <div id="message-overlay">
+    <div id="message-text"></div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
